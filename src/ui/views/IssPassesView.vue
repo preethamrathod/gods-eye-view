@@ -5,7 +5,6 @@ import { parseOrbitalElements } from '../../sources/orbitalElements.js';
 import { predictIssPasses } from '../../data/issPasses.js';
 
 const COLLEGE = Object.freeze({
-  name: 'Dr. Ambedkar Institute of Technology',
   latDeg: 12.9646,
   lonDeg: 77.5066,
 });
@@ -43,12 +42,13 @@ function directionFromAzimuth(value) {
 
 async function refreshPasses() {
   controller?.abort();
-  controller = new AbortController();
+  const requestController = new AbortController();
+  controller = requestController;
   loading.value = true;
   error.value = '';
   try {
     const response = await fetch('/api/celestrak/stations', {
-      signal: controller.signal,
+      signal: requestController.signal,
       headers: { Accept: 'application/json' },
     });
     if (!response.ok) {
@@ -74,7 +74,7 @@ async function refreshPasses() {
       passes.value = [];
     }
   } finally {
-    if (!controller.signal.aborted) loading.value = false;
+    if (!requestController.signal.aborted) loading.value = false;
   }
 }
 
