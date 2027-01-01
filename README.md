@@ -117,6 +117,29 @@ We've got a plurality of sensor systems watching the planet right now. Satellite
 
 </div>
 
+## 🎓 Planetary Vision — college project customizations
+
+This fork is customized as **Planetary Vision** for a college project at
+**Dr. Ambedkar Institute of Technology, Bengaluru, India**.
+
+Changes in this fork:
+
+- Updated the browser page title and loading-screen name to Planetary Vision.
+- Set the opening 3D globe view to Bengaluru.
+- Added Dr. Ambedkar Institute of Technology as a searchable fly-to point,
+  alongside several Bengaluru landmarks.
+- Added an ISS pass panel for the college location. It uses the project's
+  existing SGP4-based pass-prediction code and the existing CelesTrak station
+  feed through the local proxy. Pass times are shown in India Standard Time
+  (IST), with rise direction and maximum elevation.
+- No paid data service or API key is required for the ISS pass panel.
+
+The original God's Eye View source and its MIT licence notice are retained.
+Third-party datasets and services remain subject to their own terms; see
+[DATA_SOURCES.md](DATA_SOURCES.md).
+
+---
+
 ## ⚡ Quick Start
 
 **Local setup needs no account or API keys.** The app opens with

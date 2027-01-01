@@ -1,12 +1,11 @@
 import { createApplicationControls } from '../app/controls.js';
 import { applicationServices } from '../services/application.js';
 import { getStandaloneCatalog } from './catalog.js';
-import { homeCountryView } from '../homeCountry.js';
 export function createStandaloneControls(options) {
   return createApplicationControls({
     catalog: options?.catalog ?? getStandaloneCatalog(),
-    // The planet over the visitor's country; the title's logo goes back here.
-    startView: homeCountryView(),
+    // Start over Bengaluru, India, for the Planetary Vision college project.
+    startView: { lon: 77.5066, lat: 12.9646, height: 1800000 },
     spotWeatherService: applicationServices.weather,
     ...options,
   });
