@@ -11,6 +11,7 @@ import SceneChromeBase from './SceneChromeBase.vue';
 import ProviderSettingsView from './ProviderSettingsView.vue';
 import IntelHudView from './IntelHudView.vue';
 import StoriesView from './StoriesView.vue';
+import IssPassesView from './IssPassesView.vue';
 
 /**
  * Base application views by name without the default Omnibar bound into
@@ -29,6 +30,7 @@ export const CORE_APPLICATION_VIEWS = Object.freeze({
   welcome: WelcomeView,
   'intel-hud': IntelHudView,
   stories: StoriesView,
+  'iss-passes': IssPassesView,
 });
 
 const mounted = new WeakMap();
