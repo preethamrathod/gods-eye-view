@@ -1,4 +1,7 @@
-import { elementsCatalogNumber, satrecFromElements } from '../sources/orbitalElements.js';
+import {
+  elementsCatalogNumber,
+  satrecFromElements,
+} from '../sources/orbitalElements.js';
 import { findNextSatellitePass } from './satellitePass.js';
 
 export const ISS_NORAD_ID = 25544;

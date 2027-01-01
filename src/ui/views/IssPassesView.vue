@@ -105,10 +105,18 @@ onBeforeUnmount(() => {
         {{ loading ? '…' : '↻' }}
       </button>
     </header>
-    <p class="pv-iss-location">{{ t('Over Dr. Ambedkar Institute of Technology') }}</p>
-    <p v-if="loading" class="pv-iss-message" role="status">{{ t('Calculating upcoming passes…') }}</p>
-    <p v-else-if="error" class="pv-iss-message pv-iss-error" role="alert">{{ error }}</p>
-    <p v-else-if="!passes.length" class="pv-iss-message">{{ t('No pass above 10° was found in the next 72 hours.') }}</p>
+    <p class="pv-iss-location">
+      {{ t('Over Dr. Ambedkar Institute of Technology') }}
+    </p>
+    <p v-if="loading" class="pv-iss-message" role="status">
+      {{ t('Calculating upcoming passes…') }}
+    </p>
+    <p v-else-if="error" class="pv-iss-message pv-iss-error" role="alert">
+      {{ error }}
+    </p>
+    <p v-else-if="!passes.length" class="pv-iss-message">
+      {{ t('No pass above 10° was found in the next 72 hours.') }}
+    </p>
     <ol v-else class="pv-iss-list">
       <li v-for="(pass, index) in passes" :key="pass.riseMs">
         <div class="pv-iss-pass-heading">
@@ -117,8 +125,14 @@ onBeforeUnmount(() => {
         </div>
         <p class="pv-iss-time">{{ formatTime(pass.riseMs) }} IST</p>
         <div class="pv-iss-details">
-          <span>{{ t('Direction') }}: {{ directionFromAzimuth(pass.riseAzDeg) }} ({{ pass.riseAzDeg.toFixed(0) }}°)</span>
-          <span>{{ t('Maximum elevation') }}: {{ pass.maxElevDeg.toFixed(1) }}°</span>
+          <span>
+            {{ t('Direction') }}:
+            {{ directionFromAzimuth(pass.riseAzDeg) }}
+            ({{ pass.riseAzDeg.toFixed(0) }}°)
+          </span>
+          <span>
+            {{ t('Maximum elevation') }}: {{ pass.maxElevDeg.toFixed(1) }}°
+          </span>
         </div>
       </li>
     </ol>
